@@ -12,13 +12,30 @@ android {
         applicationId = "app.qstquiz"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
+        // номер сборки GitHub Actions: растёт при каждой сборке, нужен для обновления поверх установленной версии
+        versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
         versionName = "1.0"
+    }
+
+    // Подпись берётся из переменных окружения (их задаёт workflow из секретов GitHub)
+    val keystorePath: String? = System.getenv("KEYSTORE_PATH")
+    signingConfigs {
+        if (keystorePath != null) {
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (keystorePath != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 
