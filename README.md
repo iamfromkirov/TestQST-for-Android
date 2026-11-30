@@ -89,7 +89,6 @@ img/img.png
 
 ## Сборка
 
-Обе версии собираются в GitHub Actions (`.github/workflows/build.yml`), результат лежит в артефактах запуска:
+Версия собирается в GitHub Actions (`.github/workflows/build.yml`), результат лежит в артефактах запуска:
 
-- **Android:** Gradle, JDK 17, `assembleDebug` → `app-debug.apk`.
-- **Windows:** `dotnet publish`, .NET 8, self-contained single-file → `QstQuiz.exe` (устанавливать .NET не нужно).
+- **Android:** Gradle, JDK 17, [СКАЧАТЬ](https://github.com/iamfromkirov/radio3038/raw/refs/heads/main/TestQSD-android.apk)
